@@ -18,6 +18,7 @@
     .schools{max-height:300px;overflow:auto;margin-top:8px}.schools button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #142657;padding:10px 2px}.schools small{display:block;color:var(--muted);font-size:11px}
     button.ring,.friend{background:none}.friend{border:0;padding:0}
     .tile:nth-child(3):before{background:#f2b84b}.tile:nth-child(4):before{background:var(--green)}.tag{position:absolute;top:12px;right:12px;font-size:9px;letter-spacing:.1em;font-weight:800;color:#f2b84b;border:1px solid #6b5527;border-radius:999px;padding:2px 7px}.partners{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.partner{height:64px;border:1px dashed #1a3274;border-radius:14px;display:grid;place-items:center;color:#54689e;font-size:11px;line-height:1.3;text-align:center;background:transparent}.ex{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #142657}.ex:last-child{border:0}.exico{width:44px;height:44px;border-radius:13px;background:#0d1e4e;display:grid;place-items:center;font-size:21px}.ex strong{font-size:14px}.ex small{display:block;color:var(--muted);font-size:11px}.ex .secondary{padding:8px 12px;font-size:12px}.cam{height:150px;border-radius:16px;background:linear-gradient(160deg,#0a1a46,#07112e);border:1px solid var(--line);position:relative;display:grid;place-items:center;color:var(--muted);font-size:12px;margin-bottom:12px;text-align:center}.cam b{position:absolute;top:10px;left:12px;font-size:10px;letter-spacing:.1em;color:var(--green)}.cam span{font-size:40px;display:block}.sports{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sport{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px;text-align:left}.sport span{font-size:22px}.sport strong{display:block;font-size:13px;margin-top:8px}.sport small{color:var(--muted);font-size:11px}.sport.locked{opacity:.45}.topics{flex-wrap:wrap;margin:-6px 0 14px}.rowbtn{width:100%;background:none;border:0;border-bottom:1px solid #142657;text-align:left;color:inherit;padding:10px 0}.rowbtn:last-child{border-bottom:0}.rank.you{background:#0b1d4d;border-radius:10px;padding-left:8px;padding-right:8px}.gap{text-align:center;color:var(--muted);font-size:12px;padding:2px 0}
+    .ok{color:var(--green)!important}.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));text-align:center}.figures strong{display:block;font-size:22px;color:var(--blue)}.figures small{color:var(--muted);font-size:11px}.runhead{display:flex;justify-content:space-between;align-items:center}.runhead h3{margin:0}.runhead em,.ex em{font-style:normal;font-weight:700;font-size:13px;color:var(--muted)}.exbtns{display:flex;align-items:center;gap:4px}.exbtns .link{letter-spacing:0;font-size:12px;padding:10px 2px}.camb{border:1px solid var(--line);background:#081539;border-radius:11px;width:38px;height:38px;font-size:16px;padding:0}.goals{display:grid;gap:8px}.goals .pill{text-align:left;padding:12px 14px;border-radius:13px;font-size:14px}.setup{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:center}.setup span{font-size:26px}.setup p{margin:0}.live{position:relative;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,#0a1a46,#07112e);display:grid;place-items:center;padding:8px}.live b{position:absolute;top:10px;left:12px;font-size:10px;letter-spacing:.1em;color:var(--green)}.live svg{width:100%;height:min(300px,36dvh)}.live line{stroke:#f2cd13;stroke-width:4;stroke-linecap:round}.live line.prop{stroke:#2b4590;stroke-width:5}.live circle{fill:#fff}.live circle.head{fill:none;stroke:#f2cd13;stroke-width:4}.panel{text-align:center}.panel>strong{display:block;font-size:46px;line-height:1.1;font-variant-numeric:tabular-nums}.panel>small,.panel>span{color:var(--muted)}.panel p{margin:6px 0 0;min-height:22px;color:var(--blue);font-weight:700}.finish{text-align:center;padding-top:70px}.finish span{font-size:62px}.choice>.primary,.choice>.secondary{flex:1}
     @media(max-height:760px){body{padding:8px}.phone{height:calc(100dvh - 73px);min-height:580px}.intro h1{font-size:17px}.intro p{font-size:11px}}
   </style>
 </head>
@@ -46,28 +47,162 @@
       const rankRow=x=>`<div class="rank${x[1].includes('(вы)')?' you':''}"><strong>${x[0]}</strong><span><strong>${x[1]}</strong><small>${x[2]}</small></span><em>${x[3]}</em></div>`;
       const cities=[['Шымкент','248'],['Астана','1 204'],['Алматы','1 530'],['Караганда','412']];
       const myGroups=[['⚡','Qadam Runners',12]];
-      const fitnessList=[['🦵','Приседания','3 × 15','счёт и глубина'],['💪','Отжимания','3 × 10','счёт и положение корпуса'],['⏱','Планка','60 сек','таймер и ровная спина'],['🚶','Выпады','3 × 12','счёт на каждую ногу'],['⭐','Прыжки «звёздочка»','50 раз','темп и счёт']];
       const sports=[['🏃','Лёгкая атлетика'],['💃','Спортивные танцы'],['🚴','Велоспорт'],['🏀','Баскетбол'],['⚽','Футбол'],['🏐','Волейбол'],['♟','Шахматы'],['🎾','Теннис'],['🏊','Плавание'],['🏓','Настольный теннис'],['⚫','Тогызкумалак']];
       let group={kind:'team',i:0},sport=0,topic='sports';
-      const form={name:'Димаш',email:'',year:'2000',gender:'Мужской',city:'Шымкент',school:null,height:'175',weight:'71',via:'phone'};
+      const form={name:'Димаш',email:'',year:'2000',gender:'Мужской',city:'Шымкент',school:null,height:'175',weight:'71',goal:'move_more',via:'phone'};
       const schoolList={'Шымкент':['Школа № 3','Школа-гимназия № 9','Школа № 17','Школа № 41','Школа № 63','Школа № 102'],'Астана':['Школа № 5','Школа № 12','Школа-лицей № 15','Школа № 38','Школа № 54'],'Алматы':['Школа № 8','Школа № 25','Школа № 47','Гимназия № 56','Школа № 120']};
       const age=()=>2026-Number(form.year);
       const esc=v=>String(v).replace(/[<>&"']/g,'');
-      const bar=n=>`<div class="steps-bar">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`;
+      const bar=n=>`<div class="steps-bar">${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`;
       const row=(a,b)=>`<div class="line"><span>${a}</span><small>${b}</small></div>`;
-      const noNav=['auth','code','onb1','onb2','onb3'];
-      function setScreen(id){current=id;render();document.querySelector('.nav').style.display=noNav.includes(id)?'none':'grid';nav.forEach(b=>b.classList.toggle('active',b.dataset.screen===id));screen.scrollTop=0}
+      const noNav=['auth','code','onb1','onb2','onb3','onb4','camera','run'];
+      // ── AI Фитнес-тренер: те же правила, что в backend/apps/fitness/plan.py, уровень 2
+      const goals={move_more:'Больше двигаться',improve_fitness:'Улучшить физическую форму',start_sport:'Начать заниматься спортом',prepare_competition:'Подготовиться к соревнованиям',learn_sport:'Научиться виду спорта',endurance:'Улучшить выносливость'};
+      const exercises=[
+        {code:'squats',ico:'🦵',name:'Приседания',kind:'reps',sets:3,m:15,f:15,ms:750,hint:'Опускайтесь ниже',setup:'Поставьте телефон на уровне пояса в 2–3 метрах от себя — спереди или сбоку.'},
+        {code:'pushups',ico:'💪',name:'Отжимания',kind:'reps',sets:3,m:12,f:8,ms:800,hint:'Опускайтесь ниже',setup:'Положите телефон на пол сбоку от себя, в 1,5–2 метрах. Тело должно быть видно от головы до пяток.'},
+        {code:'pullups',ico:'🧗',name:'Подтягивания',kind:'reps',sets:3,m:5,f:3,ms:1100,hint:'Подтягивайтесь выше',setup:'Поставьте телефон на пол в 2–3 метрах перед турником, чтобы в кадре были руки и плечи.'},
+        {code:'plank',ico:'⏱',name:'Планка',kind:'hold',sets:3,m:45,f:45,ms:250,hint:'Держите корпус прямым',setup:'Положите телефон на пол сбоку от себя, в 1,5–2 метрах. Тело должно быть видно от плеч до пяток.'},
+        {code:'lunges',ico:'🚶',name:'Выпады',kind:'per_side',sets:3,m:10,f:10,ms:700,hint:'Опускайтесь ниже',setup:'Поставьте телефон в 2–3 метрах перед собой, чтобы были видны обе ноги. Шаг каждой ногой — отдельный повтор.'},
+        {code:'jumping_jacks',ico:'⭐',name:'Прыжки «звёздочка»',kind:'reps',sets:3,m:40,f:40,ms:420,hint:'Руки выше, ноги шире',setup:'Поставьте телефон в 2–3 метрах перед собой, чтобы вы были видны целиком.'},
+      ];
+      const POINTS=10,RUN_POINTS=25,REST=60,TOTAL_BEFORE=340;
+      const doneEx={};let runDone=false,bestRun=0;
+      const pointsToday=()=>Object.keys(doneEx).length*POINTS+(runDone?RUN_POINTS:0);
+      function ageFactor(){const a=age();return a<14?.7:a<18?.85:a>=65?.6:a>=50?.8:1}
+      function bmi(){const h=Number(form.height)/100,w=Number(form.weight);return h>0&&w>0?w/(h*h):0}
+      function planItem(e){
+        let k=ageFactor()*({endurance:1.2,improve_fitness:1.1}[form.goal]||1);
+        if(bmi()>=30){if(e.code==='jumping_jacks')k*=.5;if(e.code==='lunges')k*=.8}
+        const base=(form.gender==='Женский'?e.f:e.m)*k;
+        const sets=Math.min(form.goal==='prepare_competition'?e.sets+1:e.sets,5);
+        const amount=e.kind==='hold'?Math.max(10,Math.round(base/5)*5):Math.max(1,Math.round(base));
+        return {...e,sets,amount,target:e.kind==='per_side'?amount*2:amount};
+      }
+      const volume=p=>`${p.sets} × ${p.amount}${p.kind==='hold'?' сек':p.kind==='per_side'?' на каждую ногу':''} · отдых ${REST} сек`;
+      function runTarget(){let m=3000*({endurance:1.3,prepare_competition:1.2}[form.goal]||1);const a=age();if(a>=65)m*=.5;else if(a>=50)m*=.7;if(bmi()>=30)m*=.6;if(a<14)m=Math.min(m,2000);else if(a<18)m=Math.min(m,3000);return Math.max(1000,Math.round(m/500)*500)}
+      const km=m=>m%1000===0?String(m/1000):(m/1000).toFixed(1);
+      const clock=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+      function award(code){const fresh=!doneEx[code];doneEx[code]=true;return fresh}
+
+      function fitnessView(){
+        const t=runTarget();
+        return `<button class="back" data-screen="home">← Главная</button><h2 class="page-title">AI Фитнес-тренер</h2><p class="hint">План на сегодня подобран по вашему профилю: возраст, рост, вес и цель</p>
+        <div class="card figures"><div><strong>${pointsToday()}</strong><small>баллы сегодня</small></div><div><strong>${TOTAL_BEFORE+pointsToday()}</strong><small>всего баллов</small></div><div><strong>2</strong><small>уровень</small></div></div>
+        <div class="card"><div class="runhead"><h3>🏃 Пробежка</h3><em class="${runDone?'ok':''}">${runDone?'✓ ':''}+${RUN_POINTS}</em></div><p class="hint" style="margin:0">Рекомендуем ${km(t)} км в спокойном темпе${bestRun?`<br>Сегодня пробежали ${km(bestRun)} км`:''}</p><button class="primary wide" data-action="openRun">Начать пробежку</button></div>
+        <div class="row-title"><span>УПРАЖНЕНИЯ</span></div><div class="card">${exercises.map(planItem).map(p=>`<div class="ex"><span class="exico">${p.ico}</span><span><strong>${p.name}</strong><small>${volume(p)}</small></span>${doneEx[p.code]?`<em class="ok">✓ +${POINTS}</em>`:`<span class="exbtns"><button class="camb" data-cam="${p.code}" aria-label="Посчитать камерой: ${p.name}" title="Посчитать камерой">📹</button><button class="link" data-done="${p.code}">Выполнил</button></span>`}</div>`).join('')}</div>
+        <p class="hint" style="font-size:11px">Рекомендации — общий ориентир для здоровых людей, а не медицинское назначение. Если появилась боль или головокружение, остановитесь. При хронических заболеваниях и после травм сначала посоветуйтесь с врачом.</p>`;
+      }
+
+      // ── Подсчёт камерой. Камера в демо не включается: движения показывает анимация
+      const stand=[[100,40],[80,70],[120,70],[70,98],[130,98],[68,124],[132,124],[87,122],[113,122],[85,158],[115,158],[84,196],[116,196]];
+      const side=(h,s,e,w,b,k,a)=>[h,s,[s[0]+3,s[1]],e,[e[0]+3,e[1]],w,[w[0]+3,w[1]],b,[b[0]+3,b[1]],k,[k[0]+3,k[1]],a,[a[0]+3,a[1]]];
+      const poses={
+        squats:[stand,[[100,78],[80,108],[120,108],[76,128],[124,128],[92,138],[108,138],[85,152],[115,152],[66,164],[134,164],[82,196],[118,196]]],
+        lunges:[stand,[[100,66],[86,94],[114,94],[80,120],[120,120],[82,142],[118,142],[92,144],[108,144],[62,152],[132,184],[62,196],[160,194]]],
+        jumping_jacks:[stand,[[100,36],[80,66],[120,66],[62,42],[138,42],[74,12],[126,12],[87,118],[113,118],[72,157],[128,157],[54,196],[146,196]]],
+        pullups:[[[100,60],[84,82],[116,82],[70,52],[130,52],[72,22],[128,22],[90,132],[110,132],[90,164],[110,164],[90,196],[110,196]],[[100,16],[84,44],[116,44],[58,62],[142,62],[72,22],[128,22],[90,94],[110,94],[90,126],[110,126],[90,158],[110,158]]],
+        pushups:[side([174,104],[150,118],[152,150],[152,182],[98,142],[62,160],[24,178]),side([176,152],[150,162],[126,158],[152,182],[98,170],[62,174],[24,180])],
+        plank:[side([174,132],[150,144],[150,180],[176,180],[98,156],[62,166],[24,178]),side([174,136],[150,146],[150,180],[176,180],[98,178],[62,176],[24,180])],
+      };
+      const bones=[[1,2],[1,3],[3,5],[2,4],[4,6],[1,7],[2,8],[7,8],[7,9],[9,11],[8,10],[10,12]];
+      let cam=null,run=null,timer=null;
+      function stopTimer(){clearInterval(timer);timer=null}
+      function skeleton(code,k){
+        const [a,b]=poses[code],p=a.map((v,i)=>[v[0]+(b[i][0]-v[0])*k,v[1]+(b[i][1]-v[1])*k]);
+        const bar=code==='pullups'?'<line class="prop" x1="40" y1="22" x2="160" y2="22"/>':`<line class="prop" x1="8" y1="${code==='pushups'||code==='plank'?189:204}" x2="192" y2="${code==='pushups'||code==='plank'?189:204}"/>`;
+        return `${bar}${bones.map(([i,j])=>`<line x1="${p[i][0]}" y1="${p[i][1]}" x2="${p[j][0]}" y2="${p[j][1]}"/>`).join('')}<circle class="head" cx="${p[0][0]}" cy="${p[0][1]}" r="13"/>${p.slice(1).map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.4"/>`).join('')}`;
+      }
+      function openCamera(code){cam={plan:planItem(exercises.find(e=>e.code===code)),stage:'intro',set:1,done:0,rest:0,phase:0,slip:false,hint:''};setScreen('camera')}
+      function cameraView(){
+        if(!cam)return fitnessView();
+        const p=cam.plan;
+        if(cam.stage==='intro')return `<button class="back" data-screen="fitness">← ${p.name}</button><h2 class="page-title" style="text-align:center">Подсчёт камерой</h2><p class="hint" style="text-align:center">${volume(p)}</p><div class="card setup"><span>📱</span><p>${p.setup}</p></div><p class="hint">Встаньте так, чтобы камера видела вас целиком, и начинайте. Повторы, подходы и отдых камера посчитает сама.</p><button class="primary wide" data-action="camStart">Начать</button><p class="note" style="margin-top:14px">Видео обрабатывается только на телефоне: оно не записывается и никуда не отправляется.</p><p class="note" style="margin-top:8px">В демо камера не включается: движения показывает анимация, время ускорено.</p>`;
+        if(cam.stage==='done')return `<div class="finish"><span>🏅</span><h2 class="page-title">Готово!</h2><p class="hint">${cam.fresh?`Упражнение выполнено: +${POINTS} баллов`:'Упражнение выполнено. Баллы за него сегодня уже начислены'}</p><button class="primary wide" data-screen="fitness">Готово</button></div>`;
+        return `<button class="back" data-screen="fitness">← ${p.name}</button><div class="live"><b>● ДЕМО</b><svg viewBox="0 0 200 215" id="camFigure" role="img" aria-label="Анимация упражнения со скелетом">${skeleton(p.code,0)}</svg></div><div class="card panel"><small id="camSet"></small><strong id="camCount"></strong><span id="camOf"></span><p id="camHint" aria-live="polite"></p><button class="link" data-action="camSkipRest" id="camSkip" hidden>Пропустить отдых</button></div><button class="secondary wide" data-action="camSkipSet">Демо: пропустить подход</button>`;
+      }
+      function startCamera(){
+        cam.stage='count';render();paintCamera();
+        let last=performance.now();
+        timer=setInterval(()=>{const now=performance.now(),dt=Math.min(now-last,200);last=now;tickCamera(dt)},50);
+      }
+      function tickCamera(dt){
+        if(!cam)return stopTimer();
+        if(cam.stage==='rest'){cam.rest-=dt/100;if(cam.rest<=0)nextSet();paintCamera();return}
+        if(cam.stage!=='count')return;
+        const p=cam.plan;
+        cam.phase+=dt/p.ms;
+        // Один раз за первый подход показываем неправильный повтор: он не засчитывается
+        const slipAt=cam.set===1&&!cam.slipped&&cam.done===2;
+        if(slipAt&&!cam.slip){cam.slip=true;cam.slipLeft=p.kind==='hold'?6:1}
+        while(cam.phase>=1&&cam.stage==='count'){
+          cam.phase-=1;
+          if(cam.slip){if(--cam.slipLeft<=0){cam.slip=false;cam.slipped=true}cam.hint=p.hint}
+          else{cam.done++;if(p.kind!=='hold'||cam.done>5)cam.hint='';if(cam.done>=p.target)finishSet()}
+        }
+        paintCamera();
+      }
+      function finishSet(){
+        if(cam.set>=cam.plan.sets){stopTimer();cam.stage='done';cam.fresh=award(cam.plan.code);render();return}
+        cam.stage='rest';cam.rest=REST;
+      }
+      function nextSet(){cam.set++;cam.done=0;cam.phase=0;cam.hint='';cam.stage='count'}
+      function paintCamera(){
+        const fig=document.querySelector('#camFigure');if(!fig||!cam)return;
+        const p=cam.plan,rest=cam.stage==='rest';
+        const swing=(1-Math.cos(cam.phase*2*Math.PI))/2;
+        const k=p.kind==='hold'?(cam.slip?1:swing*.04):rest?0:swing*(cam.slip?.45:1);
+        fig.innerHTML=skeleton(p.code,k);
+        document.querySelector('#camSet').textContent=`Подход ${cam.set} из ${p.sets}`;
+        document.querySelector('#camCount').textContent=rest?Math.ceil(cam.rest):cam.done;
+        document.querySelector('#camOf').textContent=rest?'Отдых, сек':p.kind==='hold'?`из ${p.target} сек`:`из ${p.target}`;
+        const hint=rest?'':cam.slip?p.hint:cam.hint||(cam.done?'':'Начинайте'),box=document.querySelector('#camHint');
+        if(box.textContent!==hint)box.textContent=hint;
+        document.querySelector('#camSkip').hidden=!rest;
+      }
+
+      // ── Пробежка: GPS в демо не включается, дистанция растёт сама
+      function openRun(){run={stage:'ready',m:0,s:0,target:runTarget()};setScreen('run')}
+      function runView(){
+        if(!run)return fitnessView();
+        const controls={
+          ready:()=>'<button class="primary wide" data-action="runStart">Старт</button>',
+          running:()=>'<div class="choice"><button class="secondary" data-action="runPause">Пауза</button><button class="primary" data-action="runFinish">Финиш</button></div>',
+          paused:()=>'<div class="choice"><button class="secondary" data-action="runPause">Продолжить</button><button class="primary" data-action="runFinish">Финиш</button></div>',
+          done:()=>`<h3 class="${run.ok?'ok':''}" style="text-align:center">${run.ok?(run.fresh?`Рекомендация выполнена: +${RUN_POINTS} баллов`:'Рекомендация выполнена. Баллы за пробежку сегодня уже начислены'):`Пробежка сохранена. До рекомендации не хватило ${fmt(Math.max(0,run.target-run.m))} м`}</h3><button class="primary wide" data-screen="fitness">Готово</button>`,
+        };
+        return `<button class="back" data-screen="fitness">← AI Фитнес-тренер</button><h2 class="page-title">Пробежка</h2><p class="hint">Рекомендация на сегодня — ${km(run.target)} км</p><div class="card panel"><strong id="runKm"></strong><span>километры</span><div class="bar"><i id="runBar" style="width:0"></i></div><div class="figures"><div><strong id="runTime"></strong><small>время</small></div><div><strong id="runPace"></strong><small>темп, мин/км</small></div></div></div>${controls[run.stage]()}<p class="note" style="margin-top:16px">Маршрут остаётся на телефоне. На сервер уходят только время, длительность и дистанция.</p><p class="note" style="margin-top:8px">В демо GPS не включается: дистанция растёт сама, время ускорено.</p>`;
+      }
+      function paintRun(){
+        const box=document.querySelector('#runKm');if(!box||!run)return;
+        box.textContent=(run.m/1000).toFixed(2);
+        document.querySelector('#runBar').style.width=Math.min(100,run.m/run.target*100)+'%';
+        document.querySelector('#runTime').textContent=clock(run.s);
+        document.querySelector('#runPace').textContent=run.m>=50?clock(Math.round(run.s*1000/run.m)):'—';
+      }
+      function tickRun(){if(!run||run.stage!=='running')return;run.s+=9;run.m+=9*(2.45+.2*Math.sin(run.s/60));paintRun()}
+      function runAction(action){
+        if(action==='runStart'){run.stage='running';render();paintRun();timer=setInterval(tickRun,100);return}
+        if(action==='runPause'){run.stage=run.stage==='running'?'paused':'running';render();paintRun();return}
+        if(run.s<60){toast('Пробежка короче минуты не сохраняется. Продолжите или выйдите.');return}
+        stopTimer();run.m=Math.round(run.m);run.ok=run.m>=run.target;run.fresh=run.ok&&!runDone;
+        if(run.ok)runDone=true;bestRun=Math.max(bestRun,run.m);run.stage='done';render();paintRun();
+      }
+      function setScreen(id){stopTimer();current=id;render();if(id==='run')paintRun();document.querySelector('.nav').style.display=noNav.includes(id)?'none':'grid';nav.forEach(b=>b.classList.toggle('active',b.dataset.screen===id));screen.scrollTop=0}
       function render(){
         const views={
           auth:()=>`<div class="auth"><span class="qmark" role="img" aria-label="Qadam"></span><h2>QADAM</h2><p class="hint" style="margin-top:6px">Шагайте, учитесь и соревнуйтесь</p><button class="btn-apple" data-action="social" data-via="apple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7ZM14.2 5.6c.6-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.6 2.8-1.3Z"/></svg> Продолжить с Apple</button><button class="btn-google" data-action="social" data-via="google"><span class="g">G</span>Продолжить с Google</button><div class="or">или по номеру телефона</div><label class="field"><input value="+7 701 555 00 02" aria-label="Телефон"></label><button class="primary wide" style="margin-top:0" data-screen="code">Получить код</button><p class="hint" style="margin-top:16px;font-size:11px">Демо: вход не настоящий, данные вымышленные</p></div>`,
           code:()=>`<button class="back" data-screen="auth">← Назад</button><h2 class="page-title">Код из SMS</h2><p class="hint">Отправили на +7 701 555 00 02</p><label class="field"><input value="1234" inputmode="numeric" aria-label="Код" style="text-align:center;font-size:26px;letter-spacing:10px"></label><button class="primary wide" data-action="verify">Продолжить</button>`,
           onb1:()=>`${bar(1)}<h2 class="page-title">Как вас зовут?</h2><p class="hint">${form.via==='phone'?'Сразу после входа — короткая анкета':'Имя и почту взяли из '+(form.via==='apple'?'Apple ID':'Google')}</p><label class="field"><span>Имя</span><input data-f="name" value="${esc(form.name)}"></label><label class="field"><span>E-mail</span><input data-f="email" type="email" placeholder="name@mail.kz" value="${esc(form.email)}"></label><button class="primary wide" data-action="onb" data-next="onb2">Продолжить</button>`,
           onb2:()=>{const a=age(),need=a<17,show=a<18;return `<button class="back" data-screen="onb1">← Назад</button>${bar(2)}<h2 class="page-title">О себе</h2><p class="hint">Город — для рейтинга, возраст — для нагрузки</p><label class="field"><span>Год рождения</span><select data-f="year">${Array.from({length:60},(_,i)=>2012-i).map(y=>`<option ${String(y)===form.year?'selected':''}>${y}</option>`).join('')}</select></label><div class="choice">${['Мужской','Женский'].map(g=>`<button class="pill ${form.gender===g?'active':''}" data-gender="${g}">${g}</button>`).join('')}</div><label class="field"><span>Город</span><select data-f="city">${Object.keys(schoolList).concat(['Караганда','Актобе']).map(c=>`<option ${c===form.city?'selected':''}>${c}</option>`).join('')}</select></label>${show?`<label class="field"><span>${need?'Школа':'Школа (по желанию)'}</span><button class="pickbtn ${form.school?'':'empty'}" data-action="school">${form.school?esc(form.school)+', '+form.city:'Найдите свою школу'}</button></label><p class="small">${need?'До 17 лет школа обязательна: по ней строятся школьные рейтинги':'В 17 лет школу можно не указывать'}</p>`:''}<button class="primary wide" data-action="onb" data-next="onb3">Продолжить</button>`},
-          onb3:()=>`<button class="back" data-screen="onb2">← Назад</button>${bar(3)}<h2 class="page-title">Рост и вес</h2><p class="hint">Нужны, чтобы считать калории и дистанцию</p><label class="field"><span>Рост, см</span><input data-f="height" inputmode="numeric" value="${esc(form.height)}"></label><label class="field"><span>Вес, кг</span><input data-f="weight" inputmode="numeric" value="${esc(form.weight)}"></label><button class="primary wide" data-action="onb" data-next="home">Начать</button>`,
-          home:()=>`<div class="hello"><h2>Димаш</h2><p class="sub">Ваша активность сегодня</p></div><button class="ring" data-screen="steps"><small>Шаги сегодня</small><strong>${fmt(steps)}</strong><small>${fmt(steps)} / ${fmt(goal)}</small><em>${Math.round(steps/goal*100)}%</em></button><div class="metrics"><div class="metric"><div class="ico">♨</div><strong>570</strong><span>ккал</span></div><div class="metric"><div class="ico"><svg viewBox="0 0 24 24" aria-label="Расстояние"><path d="M6 21s-4-4.2-4-8a4 4 0 1 1 8 0c0 3.8-4 8-4 8Z"/><path d="M18 3s-4 4.2-4 8a4 4 0 1 0 8 0c0-3.8-4-8-4-8Z"/><path d="m8.5 11.5 7-3"/></svg></div><strong>8.2</strong><span>км</span></div><div class="metric"><div class="ico">◷</div><strong>1 ч 54 м</strong><span>активность</span></div><div class="metric"><div class="ico" style="color:var(--pink)">🏆</div><strong>#3</strong><span>Шымкент</span></div></div><div class="row-title"><span>ДРУЗЬЯ · ${friends.length-1}</span><button class="link" data-screen="friends">ПОИСК</button></div><div class="friends"><button class="friend" data-action="addFriend"><span class="avatar add">＋</span>Добавить</button>${friends.slice(0,2).map(f=>`<button class="friend" data-screen="friends"><span class="avatar">${f[0]}</span>${f[1]}<br>${f[2]}</button>`).join('')}</div><div class="tiles"><button class="tile" data-screen="steps"><span class="tileico">🚶</span><strong>Шагомер</strong><small>Прогресс и цель</small></button><button class="tile" data-screen="academy"><span class="tileico">🎓</span><strong>Обучение</strong><small>Курсы академии</small></button><button class="tile" data-screen="fitness"><span class="tag">AI</span><span class="tileico">🤖</span><strong>AI Фитнес-тренер</strong><small>Упражнения с камерой</small></button><button class="tile" data-screen="compendium"><span class="tileico">📚</span><strong>Компендиум</strong><small>Скоро</small></button></div><div class="row-title"><span>ПАРТНЁРЫ</span></div><div class="partners">${[1,2,3].map(()=>`<button class="partner" data-action="toast" data-message="Здесь будут логотипы и предложения партнёров">Место для<br>партнёра</button>`).join('')}</div>`,
-          fitness:()=>`<button class="back" data-screen="home">← Главная</button><h2 class="page-title">AI Фитнес-тренер</h2><p class="hint">Камера телефона считает повторения и следит за техникой</p><div class="cam"><b>● КАМЕРА</b><div><span>🧍</span>Встаньте в кадр целиком</div></div><div class="card"><h3>Упражнения</h3>${fitnessList.map(x=>`<div class="ex"><span class="exico">${x[0]}</span><span><strong>${x[1]}</strong><small>${x[2]} · ${x[3]}</small></span><button class="secondary" data-action="toast" data-message="${x[1]}: здесь откроется камера и начнётся подсчёт">Начать</button></div>`).join('')}</div>`,
-          compendium:()=>`<button class="back" data-screen="home">← Главная</button><h2 class="page-title">Компендиум</h2><p class="hint">Справочник по видам спорта: правила, история, с чего начать</p><div class="card"><h3>🔒 Раздел готовится</h3><p class="hint" style="margin-bottom:10px">Статьи по видам спорта пока собраны в Академии</p><button class="secondary" data-action="openAcademy">Открыть Академию →</button></div><div class="sports">${sports.map(s=>`<button class="sport locked" data-action="toast" data-message="Компендиум скоро откроется"><span>${s[0]}</span><strong>${s[1]}</strong><small>Скоро</small></button>`).join('')}</div>`,
-          sport:()=>`<button class="back" data-screen="academy">← Академия</button><h2 class="page-title">${sports[sport][0]} ${sports[sport][1]}</h2><p class="hint">Академия · виды спорта</p><div class="card">${['Правила и судейство','История и спорт в Казахстане','Базовые упражнения','Секции и клубы'].map(x=>row(x,'наполняется')).join('')}</div>`,
+          onb3:()=>`<button class="back" data-screen="onb2">← Назад</button>${bar(3)}<h2 class="page-title">Рост и вес</h2><p class="hint">Нужны для расчёта нагрузки и калорий</p><label class="field"><span>Рост, см</span><input data-f="height" inputmode="numeric" value="${esc(form.height)}"></label><label class="field"><span>Вес, кг</span><input data-f="weight" inputmode="numeric" value="${esc(form.weight)}"></label><button class="primary wide" data-action="onb" data-next="onb4">Продолжить</button>`,
+          onb4:()=>`<button class="back" data-screen="onb3">← Назад</button>${bar(4)}<h2 class="page-title">Ваша цель</h2><p class="hint">От неё зависят программы и рекомендации</p><div class="goals">${Object.entries(goals).map(([k,n])=>`<button class="pill ${form.goal===k?'active':''}" data-goal="${k}">${n}</button>`).join('')}</div><button class="primary wide" data-action="onb" data-next="home">Начать</button>`,
+          home:()=>`<div class="hello"><h2>Димаш</h2><p class="sub">Ваша активность сегодня</p></div><button class="ring" data-screen="steps"><small>Шаги сегодня</small><strong>${fmt(steps)}</strong><small>${fmt(steps)} / ${fmt(goal)}</small><em>${Math.round(steps/goal*100)}%</em></button><div class="metrics"><div class="metric"><div class="ico"><svg viewBox="0 0 24 24" aria-label="Расстояние"><path d="M6 21s-4-4.2-4-8a4 4 0 1 1 8 0c0 3.8-4 8-4 8Z"/><path d="M18 3s-4 4.2-4 8a4 4 0 1 0 8 0c0-3.8-4-8-4-8Z"/><path d="m8.5 11.5 7-3"/></svg></div><strong>8.2</strong><span>км</span></div><div class="metric"><div class="ico">♨</div><strong>570</strong><span>ккал</span></div><div class="metric"><div class="ico">★</div><strong>${pointsToday()}</strong><span>баллы</span></div><div class="metric"><div class="ico" style="color:var(--pink)">🏆</div><strong>#3</strong><span>Шымкент</span></div></div><div class="row-title"><span>ДРУЗЬЯ · ${friends.length-1}</span><button class="link" data-screen="friends">ПОИСК</button></div><div class="friends"><button class="friend" data-action="addFriend"><span class="avatar add">＋</span>Добавить</button>${friends.slice(0,2).map(f=>`<button class="friend" data-screen="friends"><span class="avatar">${f[0]}</span>${f[1]}<br>${f[2]}</button>`).join('')}</div><div class="tiles"><button class="tile" data-screen="steps"><span class="tileico">🚶</span><strong>Шагомер</strong><small>Прогресс и цель</small></button><button class="tile" data-screen="academy"><span class="tileico">🎓</span><strong>Обучение</strong><small>Курсы и статьи</small></button><button class="tile" data-screen="fitness"><span class="tag">AI</span><span class="tileico">🤖</span><strong>AI Фитнес-тренер</strong><small>План и подсчёт камерой</small></button><button class="tile" data-screen="compendium"><span class="tileico">📚</span><strong>Компендиум</strong><small>Скоро</small></button></div>`,
+          fitness:fitnessView,
+          camera:cameraView,
+          run:runView,
+          compendium:()=>`<button class="back" data-screen="home">← Главная</button><h2 class="page-title">Компендиум</h2><p class="hint">Справочник по видам спорта: правила, история, с чего начать</p><div class="card"><h3>🔒 Раздел готовится</h3><p class="hint" style="margin-bottom:10px">Статьи по видам спорта пока собраны в «Обучении»</p><button class="secondary" data-action="openAcademy">Открыть «Обучение» →</button></div><div class="sports">${sports.map(s=>`<button class="sport locked" data-action="toast" data-message="Компендиум скоро откроется"><span>${s[0]}</span><strong>${s[1]==='Лёгкая атлетика'?'Забег':s[1]}</strong><small>Скоро</small></button>`).join('')}</div>`,
+          sport:()=>`<button class="back" data-screen="academy">← Обучение</button><h2 class="page-title">${sports[sport][0]} ${sports[sport][1]}</h2><p class="hint">Обучение · виды спорта</p><div class="card">${['Правила и судейство','История и спорт в Казахстане','Базовые упражнения','Секции и клубы'].map(x=>row(x,'наполняется')).join('')}</div>`,
           steps:()=>`<button class="back" data-screen="home">← Главная</button><h2 class="page-title">Шагомер</h2><p class="hint">Ваша активность за сегодня</p><div class="card" style="text-align:center"><div class="ring" style="width:190px;height:190px;margin:6px auto 13px"><small>Шаги сегодня</small><strong>${fmt(steps)}</strong><small>из ${fmt(goal)}</small><em>${Math.round(steps/goal*100)}%</em></div><div class="bar"><i style="width:${Math.min(100,steps/goal*100)}%"></i></div><p class="hint">Цель ${fmt(goal)} шагов</p><button class="primary" data-action="goal">Изменить цель</button> <button class="secondary" data-action="walk">＋ 500 шагов</button></div><div class="card"><h3>За неделю</h3><div class="week">${[55,76,45,91,62,100,70].map((h,i)=>`<div class="day ${i===6?'today':''}"><i style="height:${h}%"></i>${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'][i]}</div>`).join('')}</div></div>`,
           leaderboard:()=>`<button class="back" data-screen="groups">← Группы</button><h2 class="page-title">Общий рейтинг</h2><p class="hint">Все участники Qadam · ${period.toLowerCase()}</p>${tabs(['День','Неделя','Месяц','Сезон'],period)}<div class="card" style="margin-top:15px">${overall.map(rankRow).join('')}<div class="gap">· · ·</div>${rankRow(['47','Димаш (вы)','Шымкент',fmt(steps)])}</div><button class="secondary wide" data-action="toast" data-message="Вы на 47 месте в общем рейтинге">Поделиться результатом</button>`,
           friends:()=>`<h2 class="page-title">Друзья</h2><p class="hint">Соревнуйтесь и поддерживайте друг друга</p><button class="secondary wide" data-action="addFriend">＋ Найти друга</button><div class="row-title"><span>АКТИВНОСТЬ СЕГОДНЯ</span><button class="link" data-screen="leaderboard">РЕЙТИНГ</button></div><div class="card">${friends.map((f,i)=>`<div class="rank"><span class="avatar">${f[0]}</span><span><strong>${f[1]}${i===0?' · лидер':''}</strong><small>${i===2?'В сети':'Был(а) сегодня'}</small></span><em>${f[2]}</em></div>`).join('')}</div>`,
@@ -76,7 +211,7 @@
           profile:()=>`<h2 class="page-title">Профиль</h2><p class="hint">Настройки и ваши данные</p><div class="card" style="text-align:center"><div class="avatar" style="width:68px;height:68px;font-size:22px">ДМ</div><h3 style="margin:8px 0 0">Димаш М.</h3><p class="hint">@dimash · Шымкент</p><button class="secondary" data-action="toast" data-message="Профиль готов к редактированию">Редактировать профиль</button></div><div class="card"><h3>Язык приложения</h3>${['Русский','Қазақша','English'].map(l=>`<button class="pill ${language===l?'active':''}" data-language="${l}">${l}</button>`).join('')}</div><div class="card">${row('Приватность','Настроить →')}${row('Уведомления','Включены →')}${row('О приложении','Qadam · 1.0')}</div><button class="secondary wide" data-screen="privacy">Настройки приватности</button>`,
           privacy:()=>`<button class="back" data-screen="profile">← Профиль</button><h2 class="page-title">Приватность</h2><p class="hint">Выберите, что видят другие участники</p><div class="card">${['Шаги и активность','Мой профиль','Достижения','Показывать в рейтинге'].map((x,i)=>`<div class="line"><span>${x}</span><button class="pill active" data-action="toggle">${i===1?'Друзья':'Все'}</button></div>`).join('')}</div><button class="primary wide" data-action="toast" data-message="Настройки сохранены">Сохранить</button>`,
           notifications:()=>`<button class="back" data-screen="home">← Главная</button><h2 class="page-title">Уведомления</h2><p class="hint">Последние события</p><div class="card">${row('🏆 Вы поднялись на 3 место','Сегодня, 09:20')}${row('👟 Кайрат обогнал вашу цель','Сегодня, 08:14')}${row('👥 Айгүл пригласила вас в команду','Вчера')}</div>`,
-          academy:()=>{const topics=[['sports','Виды спорта'],['injury','Профилактика травм'],['food','Питание']];const course=(ico,title,text)=>`<div class="card"><h3>${ico} ${title}</h3><p class="hint">${text}</p><button class="secondary" data-action="toast" data-message="Курс скоро появится в приложении">Скоро</button></div>`;const body={sports:()=>`<div class="sports">${sports.map((s,i)=>`<button class="sport" data-sport="${i}"><span>${s[0]}</span><strong>${s[1]}</strong><small>Статья</small></button>`).join('')}</div>`,injury:()=>course('🏃','Основы бега','План тренировок для начинающих'),food:()=>course('🥗','Питание и энергия','Простые привычки каждый день')};return `<button class="back" data-screen="home">← Главная</button><h2 class="page-title">Академия</h2><p class="hint">Знания для активной жизни</p><div class="selects topics">${topics.map(([k,n])=>`<button class="pill ${topic===k?'active':''}" data-topic="${k}">${n}</button>`).join('')}</div>${body[topic]()}`},
+          academy:()=>{const topics=[['sports','Виды спорта'],['injury','Профилактика травм'],['food','Питание']];const course=(ico,title,text)=>`<div class="card"><h3>${ico} ${title}</h3><p class="hint">${text}</p><button class="secondary" data-action="toast" data-message="Курс скоро появится в приложении">Скоро</button></div>`;const body={sports:()=>`<div class="sports">${sports.map((s,i)=>`<button class="sport" data-sport="${i}"><span>${s[0]}</span><strong>${s[1]}</strong><small>Статья</small></button>`).join('')}</div>`,injury:()=>course('🏃','Основы бега','План тренировок для начинающих'),food:()=>course('🥗','Питание и энергия','Простые привычки каждый день')};return `<button class="back" data-screen="home">← Главная</button><h2 class="page-title">Обучение</h2><p class="hint">Знания для активной жизни</p><div class="selects topics">${topics.map(([k,n])=>`<button class="pill ${topic===k?'active':''}" data-topic="${k}">${n}</button>`).join('')}</div>${body[topic]()}`},
         };
         screen.innerHTML=(views[current]||views.home)();
       }
@@ -86,6 +221,9 @@
         const target=e.target.closest('button,[data-close]');if(!target)return;
         if(target.dataset.close){overlay.innerHTML='';return}
         if(target.dataset.screen){setScreen(target.dataset.screen);return}
+        if(target.dataset.cam){openCamera(target.dataset.cam);return}
+        if(target.dataset.done){award(target.dataset.done);render();toast(`+${POINTS} баллов`);return}
+        if(target.dataset.goal){form.goal=target.dataset.goal;render();return}
         if(target.dataset.group){group={kind:target.dataset.kind,i:Number(target.dataset.group)};setScreen('groupDetail');return}
         if(target.dataset.sport){sport=Number(target.dataset.sport);setScreen('sport');return}
         if(target.dataset.topic){topic=target.dataset.topic;render();return}
@@ -93,6 +231,11 @@
         if(target.dataset.language){language=target.dataset.language;render();toast(`Язык интерфейса: ${language}`);return}
         const action=target.dataset.action;
         if(action==='close'){overlay.innerHTML='';return}
+        if(action==='openRun'){openRun();return}
+        if(action==='runStart'||action==='runPause'||action==='runFinish'){runAction(action);return}
+        if(action==='camStart'){startCamera();return}
+        if(action==='camSkipRest'){if(cam&&cam.stage==='rest'){nextSet();paintCamera()}return}
+        if(action==='camSkipSet'){if(cam&&cam.stage==='rest')nextSet();else if(cam&&cam.stage==='count'){cam.slip=false;cam.done=cam.plan.target;finishSet()}paintCamera();return}
         if(action==='openAcademy'){topic='sports';setScreen('academy');return}
         if(target.dataset.gender){form.gender=target.dataset.gender;render();return}
         if(action==='social'){form.via=target.dataset.via;form.email=form.via==='apple'?'dimash@privaterelay.appleid.com':'dimash@gmail.com';setScreen('onb1');return}
